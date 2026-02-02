@@ -1,0 +1,18 @@
+# 开发环境：PostgreSQL + PgVector
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/campus_oracle
+    username: postgres
+    password: postgres
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    com.campus.oracle: DEBUG

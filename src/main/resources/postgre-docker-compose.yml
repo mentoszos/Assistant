@@ -1,0 +1,17 @@
+name: postgres
+services:
+  postgres:
+    image: pgvector/pgvector:pg16 # 建议明确版本，pg16 性能较好
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: campus_oracle
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:

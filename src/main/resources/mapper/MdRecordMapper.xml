@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="pri.mentos.campus.mapper.MdRecordMapper">
+
+    <resultMap id="BaseResultMap" type="pri.mentos.campus.model.entity.MdRecord">
+            <id property="id" column="id" />
+            <result property="file_name" column="file_name" />
+            <result property="pdf_id" column="pdf_id" />
+            <result property="is_vectorized" column="is_vectorized" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,file_name,pdf_id,is_vectorized
+    </sql>
+</mapper>

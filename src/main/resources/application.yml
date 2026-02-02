@@ -1,0 +1,89 @@
+spring:
+  application:
+    name: campus-oracle-backend
+  autoconfigure:
+    exclude:
+    - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeChatAutoConfiguration
+  datasource:
+    url: jdbc:postgresql://${PG_HOST:localhost}:${PG_PORT:5432}/campus_oracle?currentSchema=public
+    username: ${PG_USER:postgres}
+    password: ${PG_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  # Spring AI OpenAI（需配置 OPENAI_API_KEY 或下方 api-key）
+  ai:
+    # PgVector 向量库（与关系型共用一个 PostgreSQL，需启用 vector/hstore/uuid-ossp 扩展）
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+    deepseek:
+      api-key: sk-9016f369282545d4ad70c5ee7e058917
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+    dashscope:
+      api-key: sk-e1375cb1b41b48fc9f1ac479ba155c08
+      embedding:
+        options:
+          model: text-embedding-v4
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.campus.oracle.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# 校园官网爬虫（动态 RAG）
+campus:
+  crawler:
+    enabled: true
+    base-url: https://www.example.edu.cn
+    notice-path: /notice
+    cron: "0 0 6 * * ?"  # 每日 6:00
+  # MCP 场馆预约 API 基地址（封装学校现有 REST API）
+  venue:
+    api-base-url: ${VENUE_API_BASE_URL:http://localhost:8081/api}
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+# Knife4j API 文档
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    root: INFO
+    com.campus.oracle: DEBUG
+    org.springframework.ai: DEBUG
